@@ -51,7 +51,6 @@
 
   <section class="scene map-scene" id="map">
     <button class="back-home" id="backToIntro">←</button>
-    <button class="music-btn">♫</button>
 
     <div class="map-wrapper">
       <header class="brand-header">
@@ -118,7 +117,6 @@ Para que cada ola, cada atardecer y cada momento contigo nunca dejen de regresar
 
   <section class="scene board-scene" id="beachBoard">
     <button class="back-home" id="backToChapter">←</button>
-    <button class="music-btn">♫</button>
 
     <div class="board-title">
       <p>CAPÍTULO 1</p>
@@ -245,24 +243,10 @@ Para que cada ola, cada atardecer y cada momento contigo nunca dejen de regresar
     <button id="closeModal">×</button>
   </div>
 
+  <audio id="tidesMusic" loop preload="auto" src="assets/audio/soundtrack.mp3"></audio>
+  <button id="musicToggle" type="button" aria-label="Activar música" aria-pressed="false" hidden>♫</button>
+
   <script src="chapters.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
-
-<!-- TIDES MUSIC PLAYER -->
-<div class="tides-music">
-  <div class="music-label">
-    <span>♫</span>
-    <span>TIDES SOUNDTRACK</span>
-  </div>
-
-  <iframe
-    src="https://open.spotify.com/embed/playlist/0xVeDpe3oYnT37i8cBUoLf?theme=0"
-    width="100%"
-    height="152"
-    frameborder="0"
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    loading="lazy">
-  </iframe>
-</div>

@@ -104,7 +104,10 @@ function renderChapters(){
   });
 }
 
-startBtn.addEventListener("click", () => goToScene(ready));
+startBtn.addEventListener("click", () => {
+  startTidesMusic();
+  goToScene(ready);
+});
 readyBtn.addEventListener("click", () => goToScene(map));
 backToIntro.addEventListener("click", () => goToScene(intro));
 continueBtn.addEventListener("click", () => goToScene(map));
@@ -337,3 +340,31 @@ if(bgVideo){
     console.log("El navegador no permitió autoplay todavía.");
   });
 }
+
+const tidesMusic = document.getElementById("tidesMusic");
+const musicToggle = document.getElementById("musicToggle");
+tidesMusic.volume = 0.35;
+
+function updateMusicButton(){
+  const playing = !tidesMusic.paused;
+  musicToggle.textContent = playing ? "♫" : "♪̸";
+  musicToggle.setAttribute("aria-label", playing ? "Pausar música" : "Activar música");
+  musicToggle.setAttribute("aria-pressed", String(playing));
+}
+
+function startTidesMusic(){
+  musicToggle.hidden = false;
+  if (!tidesMusic.paused) return;
+  tidesMusic.play().catch(error => {
+    console.warn("No se pudo iniciar la música de TIDES:", error);
+    updateMusicButton();
+  });
+}
+
+musicToggle.addEventListener("click", () => {
+  if (tidesMusic.paused) startTidesMusic();
+  else tidesMusic.pause();
+});
+tidesMusic.addEventListener("play", updateMusicButton);
+tidesMusic.addEventListener("pause", updateMusicButton);
+tidesMusic.addEventListener("error", updateMusicButton);
